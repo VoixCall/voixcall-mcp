@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "voixcall": {
+      "url": "https://api.voixcall.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:VOIXCALL_API_KEY}"
+      }
+    }
+  }
+}

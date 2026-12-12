@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "voixcall": {
+      "url": "https://api.voixcall.com/mcp"
+    }
+  }
+}
