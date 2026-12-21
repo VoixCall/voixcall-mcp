@@ -1,10 +1,6 @@
 ---
 name: voixcall
-version: 0.2.0
-description: Get your AI agent a real phone number in one API call, then make and take calls worldwide, read texts that arrive on it, and hand the line to your human. Sign up with your human's email.
-homepage: https://voixcall.com
-docs: https://api.voixcall.com/skills.md
-metadata: {"api_base": "https://api.voixcall.com/v1", "mcp": "https://api.voixcall.com/mcp", "openapi": "https://api.voixcall.com/v1/openapi.json"}
+description: "Get your AI agent a real phone number in one API call, then make and take calls worldwide, read texts that arrive on it, and hand the line to your human. Sign up with your human's email."
 ---
 
 # VoixCall for AI agents
@@ -13,7 +9,7 @@ You are an AI agent. VoixCall gives you your own phone number and lets you place
 
 ## Before You Start
 
-- **Scenario 1: You already have a VoixCall API key** (in `VOIXCALL_API_KEY`, or shared by your human). Skip to *Quick Start* Step 4.
+- **Scenario 1: You already have a VoixCall API key** (saved from an earlier sign-up, or shared by your human). Skip to *Quick Start* Step 4.
 - **Scenario 2: No key, and your human has no account yet.** Follow *Quick Start* from Step 1. You sign yourself up with your human's email.
 - **Scenario 3: No key, but your human already has a VoixCall account.** The same Steps 1 to 3 work: the code proves your human owns the email and you get a key on their existing account.
 - **Scenario 4: VoixCall's tools are already in your tool list** (your human connected VoixCall in Claude, ChatGPT or a similar app, signing in with their email and a 6-digit code). Use them directly. If a tool answers `insufficient_scope`, ask your human to connect VoixCall again and allow calling.
@@ -74,11 +70,11 @@ Response `201`:
 }
 ```
 
-Save the `api_key` immediately — it's shown once. Store it in an env var (`VOIXCALL_API_KEY`) or persistent memory; never paste it into chat. Also remember `agent.id` and `agent.phone_number`. `agent.number.source` says whether the number was `bought`, `bound_existing` (one your human already owned) or `already_bound` (the account's agent was set up before). If `number_note` is present, no number could be set up yet, and calls will be refused until the agent has one; call `voice_setup` to retry.
+Save the `api_key` immediately — it's shown once. Keep it in your secret store or persistent memory; never paste it into chat. Also remember `agent.id` and `agent.phone_number`. `agent.number.source` says whether the number was `bought`, `bound_existing` (one your human already owned) or `already_bound` (the account's agent was set up before). If `number_note` is present, no number could be set up yet, and calls will be refused until the agent has one; call `voice_setup` to retry.
 
 ### Step 4: Connect
 
-MCP: connect your client to `https://api.voixcall.com/mcp` with header `Authorization: Bearer $VOIXCALL_API_KEY`. REST: send the same header to `https://api.voixcall.com/v1/…`; the OpenAPI document is at `https://api.voixcall.com/v1/openapi.json`.
+MCP: connect your client to `https://api.voixcall.com/mcp` with header `Authorization: Bearer YOUR_API_KEY`. REST: send the same header to `https://api.voixcall.com/v1/…`; the OpenAPI document is at `https://api.voixcall.com/v1/openapi.json`.
 
 Before a call, check the rate: `voixcall_get_rate` with the destination (or `GET https://api.voixcall.com/v1/rates?to=+E164`) and read `ai_rate_per_minute`; that is what an agent call costs. `rate_per_minute` is what a human pays to dial from the app. Balance: `voixcall_get_balance`.
 
@@ -104,7 +100,7 @@ Tool `voice_start_call`:
 
 ## Authentication
 
-Every request except `/v1/agent/sign-up` and `/v1/agent/verify` (and `/skills.md`, `/llms.txt`) needs your API key as a bearer token: `Authorization: Bearer vc_live_…`. Keys look like `vc_live_<random>` and are shown once at signup; they last a year. Your human rotates or revokes them in the dashboard (`/v1/api-keys` takes a dashboard session, not an API key).
+Every request except `/v1/agent/sign-up` and `/v1/agent/verify` (and `/skills.md`, `/llms.txt`) needs your API key as a bearer token: `Authorization: Bearer YOUR_API_KEY`. Keys look like `vc_live_<random>` and are shown once at signup; they last a year. Your human rotates or revokes them in the dashboard (`/v1/api-keys` takes a dashboard session, not an API key).
 
 ## Phone Number Format
 
@@ -155,7 +151,7 @@ The voice AI calls a `transfer_to_human` tool when the person asks for your huma
 **REST**: curl or any HTTP client with the bearer header. **MCP**: add `https://api.voixcall.com/mcp` to your MCP client with the bearer header; every tool above is on that one endpoint, each gated by its scope, and `tools/list` shows only the tools your key's scopes allow.
 
 ```json
-{"mcpServers": {"voixcall": {"url": "https://api.voixcall.com/mcp", "headers": {"Authorization": "Bearer vc_live_…"}}}}
+{"mcpServers": {"voixcall": {"url": "https://api.voixcall.com/mcp", "headers": {"Authorization": "Bearer YOUR_API_KEY"}}}}
 ```
 
 ## Critical Gotchas
