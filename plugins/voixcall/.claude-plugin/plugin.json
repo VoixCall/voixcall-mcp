@@ -21,5 +21,8 @@
     "voixcall"
   ],
   "icon": "./.claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://voixcall.com/privacy"
+  "privacyPolicyUrl": "https://voixcall.com/privacy",
+  "supportUrl": "https://voixcall.com/support",
+  "termsOfServiceUrl": "https://voixcall.com/terms",
+  "documentationUrl": "https://voixcall.com/developers/mcp"
 }
