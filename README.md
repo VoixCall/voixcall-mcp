@@ -39,7 +39,7 @@ The same skill works in any agent that supports skills (Claude Code, Codex, Curs
 npx skills add VoixCall/voixcall-mcp
 ```
 
-It lives at [`skills/voixcall/SKILL.md`](skills/voixcall/SKILL.md) and is the same guide served at [api.voixcall.com/skills.md](https://api.voixcall.com/skills.md).
+It lives at [`plugins/voixcall/skills/voixcall/SKILL.md`](plugins/voixcall/skills/voixcall/SKILL.md) and is the same guide served at [api.voixcall.com/skills.md](https://api.voixcall.com/skills.md).
 
 ## Connect
 

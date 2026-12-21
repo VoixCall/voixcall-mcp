@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "voixcall",
-      "source": "./",
+      "source": "./plugins/voixcall",
       "description": "Phone calls for AI agents: its own number, AI calls to 200+ countries, transcripts and hand-off to a human."
     }
   ]
