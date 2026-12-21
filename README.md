@@ -31,9 +31,30 @@ This repository holds the server's public manifest, client configs and documenta
 - **Billing:** prepaid balance that the account owner tops up in the VoixCall dashboard. No subscription, no seat fees, and VoixCall never takes payment through the agent.
 - **Handoff transfer numbers:** US and Canada at launch. Handoff to the owner's VoixCall app works wherever they are.
 
+## Agent skill (skills.sh)
+
+The same skill works in any agent that supports skills (Claude Code, Codex, Cursor, OpenCode and others):
+
+```bash
+npx skills add VoixCall/voixcall-mcp
+```
+
+It lives at [`skills/voixcall/SKILL.md`](skills/voixcall/SKILL.md) and is the same guide served at [api.voixcall.com/skills.md](https://api.voixcall.com/skills.md).
+
 ## Connect
 
 ### Claude Code
+
+Install the plugin (the MCP server plus the VoixCall skill that teaches the agent the sign-up and calling flow):
+
+```bash
+claude plugin marketplace add VoixCall/voixcall-mcp
+claude plugin install voixcall@voixcall
+```
+
+Or inside Claude Code: `/plugin install voixcall --marketplace VoixCall/voixcall-mcp`. Then run `/mcp` and sign in to VoixCall.
+
+Or add only the MCP server:
 
 ```bash
 claude mcp add --transport http voixcall https://api.voixcall.com/mcp
