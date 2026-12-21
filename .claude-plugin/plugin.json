@@ -1,0 +1,25 @@
+{
+  "name": "voixcall",
+  "displayName": "VoixCall",
+  "version": "0.2.0",
+  "description": "Give your AI agent its own phone number and let it call any landline or mobile in 200+ countries: AI phone calls with transcripts, inbound answering and hand-off to a human, plus call history, rates and balance.",
+  "author": {
+    "name": "VoixCall",
+    "email": "support@voixcall.com",
+    "url": "https://voixcall.com"
+  },
+  "homepage": "https://voixcall.com/developers/mcp",
+  "repository": "https://github.com/VoixCall/voixcall-mcp",
+  "license": "MIT",
+  "keywords": [
+    "telephony",
+    "phone",
+    "voice",
+    "calls",
+    "international-calling",
+    "ai-agent",
+    "voixcall"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://voixcall.com/privacy"
+}
