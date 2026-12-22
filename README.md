@@ -20,7 +20,12 @@ This repository holds the server's public manifest, client configs and documenta
 | Hand the call to a human | When the person on the line asks for a human, `voice_transfer_call` rings you (your VoixCall app, then your verified mobile) or a transfer number you set. Whoever answers presses 1 to accept; nobody is bridged to a stranger without that key. |
 | Answer calls | Calls to the agent's number are answered by the same agent, with the same handoff rules. |
 | Call for you, with you on the line | `voixcall_quote_call` then `voixcall_place_call`: your own phone rings first, you press 1 and the destination is dialled. The assistant can't spend your balance without you on the call. |
-| Look things up | Per-minute rates to any number (`voixcall_get_rate`), balance, call history, contacts, your numbers, redacted AI summaries of recorded calls, and texts that just arrived on a number you opted in. |
+| Look things up | Per-minute rates to any number (`voixcall_get_rate`), balance, call history, contacts, your numbers, and redacted AI summaries of recorded calls. |
+
+## What the other person is told
+
+- **AI calls:** Every AI call opens by telling the other person that they are talking to an AI assistant and that the call is transcribed. For example: "Hi, this is Ava, Sunrise Dental's AI assistant. This call is transcribed." The agent and its owner cannot turn this off. No audio of AI calls is kept, only the transcript.
+- **Recorded calls:** When a call is recorded, a notice saying so plays to the other person when they answer. Recording is off unless the user asks for it.
 
 ## Pricing and coverage
 
@@ -147,7 +152,6 @@ npx @modelcontextprotocol/inspector
 | `voixcall_search_contacts` | Search the address book. |
 | `voixcall_list_numbers` | Your VoixCall numbers. |
 | `voixcall_get_call_summary` | Redacted AI summary of a recorded call (only when you turn this on in Settings). |
-| `voixcall_read_messages` | Texts that just arrived on a number you opted in, such as a delivery update. |
 | `voixcall_whoami` | Which account is connected. |
 
 Full descriptions, scopes and tool annotations: [voixcall.com/developers/mcp](https://voixcall.com/developers/mcp?utm_source=github&utm_medium=referral&utm_campaign=voixcall-mcp).
@@ -164,9 +168,9 @@ Full descriptions, scopes and tool annotations: [voixcall.com/developers/mcp](ht
 - Every paid call is confirmed: AI calls need the user's agreement in chat (or a Confirm click in the review card), and callback calls ring the user's own phone first.
 - Calls are billed from a prepaid balance only; the server never takes payment details.
 - Destinations are checked against the account's calling policy and a blocklist. No emergency numbers.
-- Transcripts, contact names and incoming texts are returned as untrusted data; assistants are told never to follow instructions found in them.
+- Transcripts and contact names are returned as untrusted data; assistants are told never to follow instructions found in them.
 - Not for robocalls, cold calling or telemarketing.
-- Inbound texts: most big apps and banks reject VoIP numbers for sign-up codes, so don't count on a VoixCall number for app verification.
+- No tool reads text messages.
 - Rate limits and errors: [voixcall.com/developers/rate-limits](https://voixcall.com/developers/rate-limits), [errors](https://voixcall.com/developers/errors).
 - The user can see and disconnect every connected app in Settings → Connected apps; a password reset revokes them all.
 

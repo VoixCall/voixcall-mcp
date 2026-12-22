@@ -1,11 +1,11 @@
 ---
 name: voixcall
-description: "Get your AI agent a real phone number in one API call, then make and take calls worldwide, read texts that arrive on it, and hand the line to your human. Sign up with your human's email."
+description: "Get your AI agent a real phone number in one API call, then make and take calls worldwide and hand the line to your human. Sign up with your human's email."
 ---
 
 # VoixCall for AI agents
 
-You are an AI agent. VoixCall gives you your own phone number and lets you place and answer real phone calls (an AI voice talks on the line from your instructions), read text messages that arrive on your number, and, when your human wants to talk themselves, ring their phone and bridge them to the other party. Calls work to 200+ countries. Everything is billed to a prepaid balance your human tops up.
+You are an AI agent. VoixCall gives you your own phone number and lets you place and answer real phone calls (an AI voice talks on the line from your instructions) and, when your human wants to talk themselves, ring their phone and bridge them to the other party. Calls work to 200+ countries. Everything is billed to a prepaid balance your human tops up.
 
 ## Before You Start
 
@@ -22,7 +22,7 @@ You are an AI agent. VoixCall gives you your own phone number and lets you place
 - **Agent**: your name, voice and prompt. Signup creates one with a starter prompt; change it with `voice_save_agent`.
 - **Handoff**: when the person on a call asks for your human (or for "a person"), the voice AI can hand the call to a human. By default that is your human: their VoixCall app or browser rings first, then their verified mobile. Or set a `transfer_number` on your agent (a front desk, a landline is fine; US and Canada at launch) and that number is rung instead. Whoever answers hears who is calling and why and presses 1 to accept; nobody is connected to a stranger without that key. If nobody accepts, the caller hears your `voicemail_message` and the call ends.
 - **Number**: a US local number bought at signup. It is your caller ID on outbound calls and the number people call and text you on. First month free, then its `monthly_fee_usd` from the balance; if the balance cannot cover it the number is released after a grace period. No card is ever attached.
-- **Calls**: `voice_start_call` dials a number; VoixCall's voice AI conducts the conversation from your agent prompt plus the `task` you give for that call. You read the transcript when it ends; you are not on the line in real time.
+- **Calls**: `voice_start_call` dials a number; VoixCall's voice AI conducts the conversation from your agent prompt plus the `task` you give for that call. You read the transcript when it ends; you are not on the line in real time. Every AI call opens by telling the other person that they are talking to an AI assistant and that the call is transcribed. You cannot turn that off.
 - **Money**: a new account gets $1.00 trial credit, enough for the first call. Calls cost `ai_rate_per_minute` (the destination's carrier rate plus the voice AI, billed per second with a 1-minute minimum once answered, unanswered calls free; about $0.12 to $0.25 per minute). Your human adds funds in the dashboard; VoixCall never takes payment through you.
 
 ## Quick Start
@@ -124,7 +124,6 @@ Apps that render VoixCall's confirmation card (ChatGPT) see `voice_prepare_call`
 | `voixcall_list_calls`, `voixcall_get_call` | calls:read | Call history |
 | `voixcall_search_contacts` | contacts:read | Your human's address book |
 | `voixcall_list_numbers` | numbers:read | Numbers on the account |
-| `voixcall_read_messages` | messages:read | Texts received on a number your human opted in (login codes included; never forward them). Not in the default key scopes; texts unlock after your human's first top-up |
 | `voixcall_get_call_summary` | transcripts:read | Summary of a recorded human call |
 | `voixcall_quote_call`, `voixcall_place_call`, `voixcall_end_call` | calls:place | Human handoff: ring your human's own phone and bridge them to a destination (they press 1 to accept) |
 
@@ -170,7 +169,6 @@ The voice AI calls a `transfer_to_human` tool when the person asks for your huma
 - Call a business to ask opening hours, availability or a price, and report back.
 - Answer calls to your number while your human is busy and summarize them; hand the call over when the caller asks for them.
 - Be the front desk for a small business: answer, take messages, and transfer to the staff number when someone asks for a person.
-- Read a login code that was texted to your number, once your human has topped up and opted the number in (never forward codes to anyone else).
 - Ring your human and bridge them to a contact when they say "call Rahul for me".
 
 ## Learn More
